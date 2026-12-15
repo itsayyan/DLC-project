@@ -1,0 +1,10 @@
+# dataset and everything derived from it (never committed)
+data/
+# trained models are rebuilt by the notebooks
+models/
+# per-row validation scores, large and rebuilt by the notebooks
+results/*.npy
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
