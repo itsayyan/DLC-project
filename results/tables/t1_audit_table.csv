@@ -1,0 +1,13 @@
+Finding,Measured on all 8 files,Conclusion
+Exact duplicate rows,"331,200 rows (11.7%); worst: SSH-Patator (45% copies)","Remove before the split, or copies of test rows sit in train."
+Conflicting labels,"719 feature vectors, 1,438 distinct rows","Same features, different labels: at least one label is wrong. Drop in Task 2."
+NaN,"Flow Bytes/s: 1,358",Undefined rate (0/0). Impute with a median fitted on train.
+Infinity,"Flow Bytes/s: 1,509, Flow Packets/s: 2,867","Division by a zero Flow Duration. Turn into NaN, then impute."
+Window = -1,"Init_Win_bytes_forward 1,001,189, backward 1,441,552 rows",Placeholder for 'no window seen' (e.g. UDP). Keep as a 0/1 flag.
+Negative values,"11 other columns, 2,926 rows (e.g. Fwd Header Length min -3.22e+10)","Impossible for counts and times (overflow, clock errors). Clip at 0."
+Constant columns,"8: Bwd PSH Flags, Bwd URG Flags, Fwd Avg Bytes/Bulk, Fwd Avg Packets/Bulk, Fwd Avg Bulk Rate, Bwd Avg Bytes/Bulk, Bwd Avg Packets/Bulk, Bwd Avg Bulk Rate",No information. Drop with VarianceThreshold fitted on train.
+Identical columns,"7 groups, 7 redundant, incl. Fwd Header Length.1",Keep one column per group before deduplication.
+Broken label strings,3 labels contain U+FFFD (Web Attack ...),Encoding error in the source. Replace with '-'.
+Destination Port,"numeric feature with 53,805 distinct values","Port numbers are identifiers, not behaviour. Decide in Task 2."
+Class imbalance,attacks 19.7% of rows; smallest: Heartbleed 11 rows,Accuracy is misleading. Use PR-AUC and class weights.
+Benign-only day,"Monday: 529,918 flows, 0 attacks",Clean baseline of normal traffic; also 'benign' for every other day.

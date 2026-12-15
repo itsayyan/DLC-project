@@ -1,0 +1,123 @@
+{
+ "rows": 2830743,
+ "features": 78,
+ "dup_rows": 331200,
+ "dup_share": 0.11700108416765492,
+ "conflict_vectors": 719,
+ "conflict_rows_distinct": 1438,
+ "nan": {
+  "Flow Bytes/s": 1358
+ },
+ "inf": {
+  "Flow Bytes/s": 1509,
+  "Flow Packets/s": 2867
+ },
+ "neg_cols": {
+  "Flow Duration": 115,
+  "Flow Bytes/s": 85,
+  "Flow Packets/s": 115,
+  "Flow IAT Mean": 115,
+  "Flow IAT Max": 115,
+  "Flow IAT Min": 2891,
+  "Fwd IAT Min": 17,
+  "Fwd Header Length": 35,
+  "Bwd Header Length": 22,
+  "Fwd Header Length.1": 35,
+  "Init_Win_bytes_forward": 1001189,
+  "Init_Win_bytes_backward": 1441552,
+  "min_seg_size_forward": 35
+ },
+ "constant": [
+  "Bwd PSH Flags",
+  "Bwd URG Flags",
+  "Fwd Avg Bytes/Bulk",
+  "Fwd Avg Packets/Bulk",
+  "Fwd Avg Bulk Rate",
+  "Bwd Avg Bytes/Bulk",
+  "Bwd Avg Packets/Bulk",
+  "Bwd Avg Bulk Rate"
+ ],
+ "identical": [
+  [
+   "Total Fwd Packets",
+   "Subflow Fwd Packets"
+  ],
+  [
+   "Total Backward Packets",
+   "Subflow Bwd Packets"
+  ],
+  [
+   "Fwd Packet Length Mean",
+   "Avg Fwd Segment Size"
+  ],
+  [
+   "Bwd Packet Length Mean",
+   "Avg Bwd Segment Size"
+  ],
+  [
+   "Fwd PSH Flags",
+   "SYN Flag Count"
+  ],
+  [
+   "Fwd URG Flags",
+   "CWE Flag Count"
+  ],
+  [
+   "Fwd Header Length",
+   "Fwd Header Length.1"
+  ]
+ ],
+ "broken_labels": [
+  "Web Attack \ufffd Brute Force",
+  "Web Attack \ufffd Sql Injection",
+  "Web Attack \ufffd XSS"
+ ],
+ "attack_share": 0.19699633629757277,
+ "neg_rows_real": 2926,
+ "neg_min": {
+  "Flow Duration": -13.0,
+  "Flow Bytes/s": -261000000.0,
+  "Flow Packets/s": -2000000.0,
+  "Flow IAT Mean": -13.0,
+  "Flow IAT Max": -13.0,
+  "Flow IAT Min": -14.0,
+  "Fwd IAT Min": -12.0,
+  "Fwd Header Length": -32212234240.0,
+  "Bwd Header Length": -1073741312.0,
+  "Fwd Header Length.1": -32212234240.0,
+  "Init_Win_bytes_forward": -1.0,
+  "Init_Win_bytes_backward": -1.0,
+  "min_seg_size_forward": -536870656.0
+ },
+ "dup_per_day": {
+  "Mon": 5.1,
+  "Tue": 7.1,
+  "Wed": 14.2,
+  "Thu-AM": 9.5,
+  "Thu-PM": 16.8,
+  "Fri-AM": 10.3,
+  "Fri-PM-PortScan": 28.6,
+  "Fri-PM-DDoS": 3.7
+ },
+ "dup_per_label": {
+  "BENIGN": 8.8,
+  "DoS Hulk": 25.2,
+  "PortScan": 42.9,
+  "DDoS": 0.0,
+  "DoS GoldenEye": 0.1,
+  "FTP-Patator": 25.3,
+  "SSH-Patator": 45.4,
+  "DoS slowloris": 7.3,
+  "DoS Slowhttptest": 4.9,
+  "Bot": 0.7,
+  "Web Attack ? Brute Force": 2.5,
+  "Web Attack ? XSS": 0.0,
+  "Infiltration": 0.0,
+  "Web Attack ? Sql Injection": 0.0,
+  "Heartbleed": 0.0
+ },
+ "ports": 53805,
+ "monday_rows": 529918,
+ "win_minus1": 2442741,
+ "f32_extra_dups": 205
+}
