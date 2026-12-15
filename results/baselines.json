@@ -1,0 +1,24 @@
+{
+ "LogReg": {
+  "train_s": 24.414343625001493,
+  "params": {
+   "alpha": 0.001,
+   "class_weight": "balanced"
+  },
+  "val_pr_auc": 0.978057358499065,
+  "infer_ms_10k": 0.3012079978361726
+ },
+ "HGB": {
+  "train_s": 28.92973124999844,
+  "params": {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 127,
+   "max_iter": 200,
+   "class_weight": null,
+   "early_stopping": false,
+   "random_state": 42
+  },
+  "val_pr_auc": 0.9999441838772329,
+  "infer_ms_10k": 31.88870899612084
+ }
+}
