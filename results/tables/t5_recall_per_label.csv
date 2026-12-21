@@ -1,0 +1,16 @@
+label,test flows,LogReg,HGB,MLP seed 42
+BENIGN (flagged = false alarm),279447,3697 flagged,91 flagged,115 flagged
+DoS Hulk,25903,0.9705,0.9974,0.9924
+DDoS,19202,0.9977,0.9999,0.9995
+DoS GoldenEye,1542,0.7438,1.0000,0.9792
+FTP-Patator,890,0.5697,0.9978,0.9910
+DoS slowloris,806,0.8536,0.9950,0.9864
+DoS Slowhttptest,784,0.8546,0.9974,0.9936
+SSH-Patator,483,0.0455,1.0000,0.9234
+PortScan,278,0.4748,0.9928,0.9928
+Web Attack - Brute Force,220,0.0000,0.9909,0.8909
+Bot,210,0.0000,0.5810,0.5333
+Web Attack - XSS,98,0.0000,0.9286,0.9184
+Infiltration,6,0/6,4/6,0/6
+Web Attack - Sql Injection,3,0/3,2/3,0/3
+Heartbleed,2,0/2,2/2,2/2

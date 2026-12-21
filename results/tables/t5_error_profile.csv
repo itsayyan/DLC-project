@@ -1,0 +1,7 @@
+,missed (FN),"detected (TP), same labels",false alarms (FP),all benign
+flows,179.0,26851.0,91.0,279447.0
+median packets (fwd+bwd),2.0,13.0,6.0,4.0
+median duration ms,0.64,86153.09,3625.75,58.89
+no payload in either direction %,42.46,5.49,71.43,9.94
+no backward packets %,40.22,5.88,72.53,7.98
+median score,0.28,1.0,0.9,0.0
