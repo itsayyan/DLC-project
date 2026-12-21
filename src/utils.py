@@ -2,11 +2,15 @@
 import os
 import platform
 import random
-import resource
 import subprocess
 import sys
 
 import numpy as np
+
+try:
+    import resource          # macOS and Linux only
+except ImportError:          # Windows
+    resource = None
 
 
 def set_seeds(seed):
@@ -46,6 +50,33 @@ def versions():
 
 
 def peak_rss_gb():
-    """Peak resident memory of this kernel so far (macOS reports bytes, Linux KiB)."""
-    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return r / 2**30 if sys.platform == "darwin" else r / 2**20
+    """Peak resident memory of this kernel so far (macOS reports bytes, Linux KiB).
+
+    On Windows the peak working set comes from the Win32 API; if it cannot be
+    read, the result is NaN and the notebooks still run.
+    """
+    if resource is not None:
+        r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return r / 2**30 if sys.platform == "darwin" else r / 2**20
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                        ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                        ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+
+        kernel32, psapi = ctypes.windll.kernel32, ctypes.windll.psapi
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+        psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(PROCESS_MEMORY_COUNTERS), wintypes.DWORD]
+        psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+        counters = PROCESS_MEMORY_COUNTERS()
+        counters.cb = ctypes.sizeof(counters)
+        if psapi.GetProcessMemoryInfo(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+            return counters.PeakWorkingSetSize / 2**30
+    except Exception:
+        pass
+    return float("nan")

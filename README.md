@@ -34,6 +34,9 @@ source .venv/bin/activate
 pip install -r requirements.txt      # pinned versions, Python 3.13
 ```
 
+On Windows, activate the environment with `.venv\Scripts\activate` and run the notebooks one by one
+in Jupyter or with the `nbconvert` command below (`run_all.sh` is a bash script).
+
 ## 3. Run order
 
 The notebooks must run in this order, each top to bottom (later ones read files written by earlier ones):
