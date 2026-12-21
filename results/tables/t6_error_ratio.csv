@@ -1,0 +1,8 @@
+,"naive, same columns","naive, all columns + port"
+PR-AUC,0.43,0.56
+ROC-AUC,0.42,0.68
+F1,0.96,1.49
+Precision,0.53,0.68
+Recall,1.64,3.82
+FPR,0.39,0.5
+Accuracy,0.74,1.15
