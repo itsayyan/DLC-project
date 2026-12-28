@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "hash": "sha256 of the sorted values joined with a newline",
+  "urls": {
+    "train": {
+      "rows": 165452,
+      "phishing": 71026,
+      "domains": 154060,
+      "sha256_domains": "affe7f81e944bb73142b799c423021e5045028676584e632ce03aa3ee84c8371"
+    },
+    "val": {
+      "rows": 35380,
+      "phishing": 15094,
+      "domains": 33013,
+      "sha256_domains": "0b36715f7aa920031305364667fe40f8a6329249bd018b4b7de466df01c721cf"
+    },
+    "test": {
+      "rows": 34963,
+      "phishing": 14825,
+      "domains": 33013,
+      "sha256_domains": "99da9cf3e755c4167902412b98342310abffc026cb283873ee63509a7bdba519"
+    }
+  },
+  "logs": {
+    "train": {
+      "blocks": 105000,
+      "anomalies": 3074,
+      "sha256_block_ids": "e0a76da8ff3316580108b038c66fe440cf9b6ed80e90c6e54ff1c3c7ebd0bb9d"
+    },
+    "val": {
+      "blocks": 22500,
+      "anomalies": 659,
+      "sha256_block_ids": "a6360286ffdc073485e7b1d867bacb527f8e439f0614c3a316ee2e30922e2525"
+    },
+    "test": {
+      "blocks": 22500,
+      "anomalies": 659,
+      "sha256_block_ids": "684f11e4899db27a05051d16bc3343c5c8c45696f478f11c71e6598a5b3bf117",
+      "seen": 21642,
+      "unseen": 858
+    }
+  }
+}
