@@ -1,0 +1,11 @@
+url,intent,technique
+https://www.verify-account-aktobe.com,phishing,format shortcut
+https://www.kasper-payment-aktobe.com,phishing,format shortcut
+https://www.n1ke-aktobe-sale.com,phishing,look-alike characters
+https://www.ad1das-aktobe-sale.com,phishing,look-alike characters
+https://www.puma.aktubinsk-shop.com,phishing,brand in subdomain
+http://www.akimat-akx.com,legitimate,no https
+https://sportmix-aktobe.com,legitimate,no www
+https://www.odezhda-ayan.com/catalog/for-men/hoodie,legitimate,long path
+https://www.posuda-akx.com/catalog/history,legitimate,long path
+https://blog.itsayyan.com,legitimate,subdomain without www
